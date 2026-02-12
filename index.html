@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoceMagia • Doces Artesanais</title>
+  <meta name="description" content="DoceMagia — doces artesanais, coloridos e irresistíveis. Experiência animada, moderna e interativa." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ff5da2;
+      --purple: #8b5cf6;
+      --yellow: #ffd166;
+      --mint: #4ade80;
+      --sky: #38bdf8;
+      --dark: #1f2937;
+      --glass: rgba(255,255,255,.18);
+      --blur: blur(14px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont; background: linear-gradient(120deg, #fff1f7, #f4f0ff, #f0fffb); color: var(--dark); overflow-x: hidden; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, rgba(255,93,162,.9), rgba(139,92,246,.9));
+      backdrop-filter: var(--blur);
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+    .nav {
+      max-width: 1200px; margin: auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo {
+      font-family: 'Pacifico', cursive; font-size: 28px; color: #fff; letter-spacing: .5px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-bubble {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--yellow));
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-6px);} }
+
+    nav a {
+      color: #fff; text-decoration: none; font-weight: 500; margin: 0 10px; position: relative;
+    }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: #fff; transition: .3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .cta {
+      background: #fff; color: var(--pink); border-radius: 999px; padding: 10px 18px; font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,.2); transition: transform .2s, box-shadow .2s;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 92vh; display: grid; place-items: center; padding: 80px 24px 40px;
+    }
+    .hero-inner {
+      max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--yellow), #fff);
+      font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 14px 0;
+      background: linear-gradient(135deg, var(--pink), var(--purple)); -webkit-background-clip: text; color: transparent;
+    }
+    .hero p { font-size: 18px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 16px; margin-top: 24px; }
+
+    /* Candy Illustration */
+    .candy-scene {
+      position: relative; width: 100%; height: 420px; border-radius: 32px; overflow: hidden;
+      background: linear-gradient(135deg, #fff, #fdf2ff);
+      box-shadow: 0 30px 60px rgba(0,0,0,.25);
+    }
+    .candy {
+      position: absolute; border-radius: 50%; filter: drop-shadow(0 10px 20px rgba(0,0,0,.2)); animation: drift 8s ease-in-out infinite;
+    }
+    @keyframes drift { 0%,100%{ transform: translateY(0) rotate(0);} 50%{ transform: translateY(-18px) rotate(6deg);} }
+    .c1 { width: 120px; height: 120px; background: radial-gradient(circle at 30% 30%, #fff, var(--pink)); left: 40px; top: 60px; animation-delay: 0s; }
+    .c2 { width: 90px; height: 90px; background: radial-gradient(circle at 30% 30%, #fff, var(--purple)); right: 60px; top: 40px; animation-delay: .6s; }
+    .c3 { width: 140px; height: 140px; background: radial-gradient(circle at 30% 30%, #fff, var(--mint)); left: 120px; bottom: 50px; animation-delay: 1.2s; }
+    .c4 { width: 80px; height: 80px; background: radial-gradient(circle at 30% 30%, #fff, var(--sky)); right: 140px; bottom: 80px; animation-delay: 1.8s; }
+
+    /* Sections */
+    section { padding: 80px 24px; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-title { font-size: 36px; margin-bottom: 12px; }
+    .section-sub { opacity: .8; margin-bottom: 36px; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .card {
+      position: relative; background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.6));
+      border-radius: 28px; padding: 28px; backdrop-filter: var(--blur);
+      box-shadow: 0 20px 40px rgba(0,0,0,.18); transition: transform .25s, box-shadow .25s;
+      overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit;
+      background: linear-gradient(135deg, var(--pink), var(--purple), var(--yellow)); opacity: .25;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+    .icon {
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 26px;
+      background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; margin-bottom: 14px;
+    }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+    .shot {
+      height: 220px; border-radius: 24px; position: relative; overflow: hidden; cursor: pointer;
+      background: linear-gradient(135deg, var(--yellow), var(--pink));
+    }
+    .shot span {
+      position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 22px; color: #fff;
+      background: rgba(0,0,0,.25); opacity: 0; transition: .25s;
+    }
+    .shot:hover span { opacity: 1; }
+
+    /* Testimonials */
+    .testimonial {
+      background: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,.18);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark), #111827); color: #e5e7eb; padding: 60px 24px 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    footer a { color: #e5e7eb; text-decoration: none; opacity: .85; }
+    footer a:hover { opacity: 1; }
+
+    /* Floating order button */
+    .order-fab {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff;
+      border-radius: 999px; padding: 16px 22px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 20px 40px rgba(0,0,0,.35); animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse { 0%{ box-shadow: 0 0 0 0 rgba(255,93,162,.6);} 70%{ box-shadow: 0 0 0 18px rgba(255,93,162,0);} 100%{ box-shadow: 0 0 0 0 rgba(255,93,162,0);} }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .candy-scene { height: 320px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce">
+        DoceMagia
+      </div>
+        DoceMagia
+      </div>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#doces">Doces</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="cta" onclick="scrollToOrder()">Encomendar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="badge">🍭 Doces artesanais premium</div>
+          <h1>Uma explosão de sabor, cor e alegria</h1>
+          <p>Doces feitos com carinho, design moderno e sabores que derretem o coração. Experiência completa — do visual ao último pedaço.</p>
+          <div class="hero-actions">
+            <button class="cta" onclick="scrollToOrder()">Fazer pedido</button>
+            <button class="cta" style="background: transparent; color: #fff; border: 2px solid #fff;" onclick="document.getElementById('galeria').scrollIntoView()">Ver galeria</button>
+          </div>
+        </div>
+        <div class="candy-scene" aria-hidden="true">
+          <div class="candy c1"></div>
+          <div class="candy c2"></div>
+          <div class="candy c3"></div>
+          <div class="candy c4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <h2 class="section-title">Por que escolher a DoceMagia?</h2>
+        <p class="section-sub">Qualidade, estética e muito carinho em cada detalhe.</p>
+        <div class="grid">
+          <div class="card"><div class="icon">✨</div><h3>Receitas Exclusivas</h3><p>Criações únicas com ingredientes selecionados.</p></div>
+          <div class="card"><div class="icon">🎨</div><h3>Design Colorido</h3><p>Doces que encantam antes mesmo da primeira mordida.</p></div>
+          <div class="card"><div class="icon">⚡</div><h3>Entrega Rápida</h3><p>Seu pedido chega fresquinho e no prazo.</p></div>
+          <div class="card"><div class="icon">❤️</div><h3>Feito com Amor</h3><p>Cada doce preparado como se fosse para a família.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doces">
+      <div class="container">
+        <h2 class="section-title">Nossos Doces</h2>
+        <p class="section-sub">Galeria completa com imagens em todos os produtos.</p>
+        <div class="gallery">
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Brigadeiro</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Beijinho</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Donuts</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Cupcakes</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Bolos</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Tortas</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Doces Finos</span></div>
+          <div class="shot"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff7ac8'/><stop offset='100%' stop-color='%23ffd36e'/></linearGradient></defs><rect width='400' height='300' rx='24' fill='url(%23g)'/><text x='200' y='160' text-anchor='middle' font-size='28' fill='white' font-family='Arial'>Imagem do Doce</text></svg>" alt="Doce"><span>Sobremesas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avaliacoes">
+      <div class="container">
+        <h2 class="section-title">O que dizem nossos clientes</h2>
+        <div class="grid">
+          <div class="testimonial">“Simplesmente perfeito! Lindo e delicioso.” ⭐⭐⭐⭐⭐</div>
+          <div class="testimonial">“Entrega rápida e doces incríveis.” ⭐⭐⭐⭐⭐</div>
+          <div class="testimonial">“O melhor doce que já provei!” ⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2 class="section-title">Contato</h2>
+        <p class="section-sub">Peça agora ou tire dúvidas.</p>
+        <div class="card">
+          <form onsubmit="event.preventDefault(); enviar();">
+            <input required placeholder="Seu nome" style="width:100%;padding:14px;border-radius:14px;border:none;margin-bottom:12px;" />
+            <input required placeholder="WhatsApp" style="width:100%;padding:14px;border-radius:14px;border:none;margin-bottom:12px;" />
+            <textarea required placeholder="Seu pedido" style="width:100%;padding:14px;border-radius:14px;border:none;margin-bottom:12px;"></textarea>
+            <button class="cta" type="submit">Enviar pedido</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>DoceMagia</h3><p>Doces artesanais que encantam.</p></div>
+        <div><h4>Links</h4><a href="#">Instagram</a><br><a href="#">WhatsApp</a></div>
+        <div><h4>Localização</h4><p>Brasil 🇧🇷</p></div>
+      </div>
+      <p style="text-align:center; margin-top:30px; opacity:.6;">© 2026 DoceMagia</p>
+    </div>
+  </footer>
+
+  <div class="order-fab" onclick="scrollToOrder()">🍬 Pedir agora</div>
+
+  <script>
+    function scrollToOrder(){ document.getElementById('contato').scrollIntoView({behavior:'smooth'}); }
+    function like(el){ el.querySelector('span').textContent = 'Curtido 💖'; }
+    function enviar(){ alert('Pedido enviado! Entraremos em contato 💕'); }
+  </script>
+</body>
+</html>
